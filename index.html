@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Speed card game</title>
-<meta name="claude:search" content="Speed, a fast 3D card game played in a basement. You sit at a felt table facing a computer rival, with a TV in a bookshelf behind them showing who is winning and who is faster. Tap, drag or use number keys to play cards one rank up or down onto two middle piles. Easy, medium and hard, first to 3 rounds.">
+<meta name="claude:search" content="Speed, a fast 3D card game played in a basement. You sit at a wooden table facing a computer rival, with a TV in a bookshelf behind them showing who is winning and who is faster. Tap, drag or use number keys to play cards one rank up, one rank down or the same rank onto two middle piles. Easy, medium and hard, first to 3 rounds.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Franklin:wght@500;700;800&display=swap">
 <style>
@@ -62,7 +62,7 @@ h1{font-size:50px}h2{font-size:36px}p{margin:0}
 <div class="seg" id="seg" role="group" aria-label="Rival speed"><button data-l="0">Easy</button><button data-l="1">Medium</button><button data-l="2">Hard</button></div>
 <div class="row"><button class="go" id="deal">DEAL</button><button class="alt" id="howb">How to play</button></div></div></div>
 <div class="over" id="how" hidden><div class="box"><h2>How to play</h2><ul class="how">
-<li>Play a card one rank higher or lower than either middle card. Suits don't matter, and Ace goes next to both King and 2.</li>
+<li>Play a card one rank higher, one rank lower or the same rank as either middle card, so an 8 goes on a 7, 8 or 9. Suits don't matter, and Ace goes next to both King and 2.</li>
 <li>There are no turns. Your hand refills to 5 until your draw pile runs out.</li>
 <li>Tap a card or drag it to a pile. If both piles fit, tap the one you want.</li>
 <li>If nobody can move, press FLIP for two new middle cards.</li>
@@ -122,6 +122,9 @@ const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
 function paint(w,h,f,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const wood=(base,dark)=>(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);g.strokeStyle=dark;for(let i=0;i<46;i++){g.globalAlpha=rnd(.08,.35);g.lineWidth=rnd(1,3);const y=rnd(0,h);g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rnd(-7,7),w*.6,y+rnd(-7,7),w,y);g.stroke()}g.globalAlpha=1};
+const planks=(g,w,h)=>{const n=5,ph=h/n;for(let i=0;i<n;i++){const y=i*ph;g.save();g.beginPath();g.rect(0,y,w,ph);g.clip();g.fillStyle=['#9a5f34','#8c5229','#a3683b','#91572e','#9d6237'][i];g.fillRect(0,y,w,ph);
+ for(let k=0;k<34;k++){g.globalAlpha=rnd(.08,.3);g.strokeStyle=k%4?'#5a2f14':'#c98f5c';g.lineWidth=rnd(1,3.5);const q=y+rnd(0,ph),a=rnd(-9,9);g.beginPath();g.moveTo(0,q);g.bezierCurveTo(w*.3,q+a,w*.7,q-a,w,q);g.stroke()}
+ g.globalAlpha=1;g.fillStyle='#3d1e0c';g.fillRect(0,y,w,5);g.restore()}};
 const brick=(g,w,h)=>{g.fillStyle='#4b3a33';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=-1;c<4;c++){g.fillStyle=`hsl(${rnd(9,18)} ${rnd(34,46)}% ${rnd(27,37)}%)`;g.fillRect(c*w/4+(r%2)*w/8+3,r*h/8+3,w/4-6,h/8-6)}};
 const speck=(a,b)=>(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;for(let i=0;i<2600;i++){g.globalAlpha=rnd(.05,.3);g.fillRect(rnd(0,w),rnd(0,h),2,2)}g.globalAlpha=1};
 const shelfWood=lam('#fff',{map:paint(256,256,wood('#7a4522','#3f1f0c'))}),railWood=lam('#fff',{map:paint(256,256,wood('#6b3417','#2c1206'),.2,.2)});
@@ -152,7 +155,7 @@ const tvC=document.createElement('canvas');tvC.width=1024;tvC.height=576;const t
 mesh(new THREE.PlaneGeometry(7,3.94),new THREE.MeshBasicMaterial({map:tvT}),0,6.17,-9.88,false);
 // table
 function slab(w,d,r,h){const s=new THREE.Shape(),x=w/2,y=d/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:14});g.rotateX(-PI/2);return g}
-mesh(slab(15.4,11.2,2.4,.55),railWood,0,-.62,.1);mesh(slab(14.2,10,2,.1),lam('#fff',{map:paint(256,256,speck('#137a4b','#07452a'),.25,.25)}),0,-.1,.1);
+mesh(slab(15.4,11.2,2.4,.55),railWood,0,-.62,.1);mesh(slab(14.2,10,2,.1),lam('#fff',{map:paint(1024,1024,planks,.125,.125)}),0,-.1,.1);
 [[-5.5,-3.5],[5.5,-3.5],[-5.5,3.7],[5.5,3.7]].forEach(([x,z])=>box(.7,5.4,.7,railWood,x,-3.3,z));
 // light
 world.add(new THREE.HemisphereLight('#ffe9cf','#3a2417',1.5));
@@ -198,7 +201,7 @@ if(![0,1,2].includes(level))level=1;
 const newPlayers=()=>[0,1].map(()=>({hand:Array(5).fill(null),draw:[]}));
 P=newPlayers();mid=[[],[]];side=[[],[]];
 const left=p=>P[p].draw.length+P[p].hand.filter(Boolean).length,
- adj=(a,b)=>{const d=Math.abs(a.r-b.r);return d==1||d==12},top=p=>mid[p].at(-1),
+ adj=(a,b)=>{const d=Math.abs(a.r-b.r);return d<2||d==12},top=p=>mid[p].at(-1),
  fits=c=>[0,1].filter(p=>top(p)&&adj(c,top(p))),
  moves=w=>P[w].hand.flatMap((c,i)=>c?fits(c).map(p=>[i,p]):[]),
  wait=ms=>new Promise(r=>setTimeout(r,ms)),

@@ -5,7 +5,7 @@ Classic 5-card Speed in a 3D basement, against a computer rival. A TV in the boo
 ## Rules
 
 - You and your rival each hold 5 cards and have a 15-card draw pile.
-- Play a card one rank higher or lower than either middle card. There are no turns, and suits don't matter. Ace connects to both King and 2.
+- Play a card one rank higher, one rank lower or the same rank as either middle card (doubles). There are no turns, and suits don't matter. Ace connects to both King and 2.
 - Your hand refills to 5 until your draw pile runs out.
 - If nobody can move, flip two new middle cards.
 - The first player out of cards wins the round. First to 3 rounds wins the match.
